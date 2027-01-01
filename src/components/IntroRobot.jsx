@@ -1,108 +1,151 @@
 
-import { useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useAnimations, useGLTF } from "@react-three/drei";
-import { Box3, LoopRepeat, Vector3 } from "three";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
 
-function WalkingIntroRobot() {
+import {
+  Canvas,
+  useFrame,
+} from "@react-three/fiber";
+
+import {
+  useGLTF,
+  useAnimations,
+} from "@react-three/drei";
+
+import {
+  Box3,
+  Vector3,
+  LoopRepeat,
+} from "three";
+
+// Correct model path for GitHub Pages
+const ROBOT_MODEL = `${import.meta.env.BASE_URL}models/robot-animated.glb`;
+
+
+function RobotModel() {
   const group = useRef();
 
-  const { scene, animations } =useGLTF(`${import.meta.env.BASE_URL}models/robot-animated.glb`)
-  ;
+  const { scene, animations } = useGLTF(ROBOT_MODEL);
+
+  // Clone the model so its animation can be controlled safely
+  const model = useMemo(() => scene.clone(true), [scene]);
 
   const { actions } = useAnimations(animations, group);
 
-  // Increase robot size.
-  const modelScale = useMemo(() => {
-    const bounds = new Box3().setFromObject(scene);
+  // Automatically resize and center the robot
+  const modelSettings = useMemo(() => {
+    const box = new Box3().setFromObject(model);
     const size = new Vector3();
-    bounds.getSize(size);
+    const center = new Vector3();
 
-    return size.y ? 2.0 / size.y : 1;
-  }, [scene]);
+    box.getSize(size);
+    box.getCenter(center);
 
+    const scale = size.y > 0 ? 2 / size.y : 1;
+
+    return {
+      scale,
+      center,
+    };
+  }, [model]);
+
+  // Start the robot animation
   useEffect(() => {
-    const availableActions = Object.values(actions);
+    const firstAction = Object.values(actions)[0];
 
-    if (availableActions.length > 0) {
-      const walkAction = availableActions[0];
-
-      walkAction.reset();
-      walkAction.setLoop(LoopRepeat, Infinity);
-      walkAction.play();
+    if (firstAction) {
+      firstAction.reset();
+      firstAction.setLoop(LoopRepeat, Infinity);
+      firstAction.fadeIn(0.5);
+      firstAction.play();
     }
 
     return () => {
-      Object.values(actions).forEach(action => action.stop());
+      if (firstAction) {
+        firstAction.fadeOut(0.3);
+      }
     };
   }, [actions]);
 
-  // Walk around the text area only.
-  useFrame((state) => {
+  // Move the robot around the text area
+  useFrame(({ clock, viewport }) => {
     if (!group.current) return;
 
-    const time = state.clock.elapsedTime;
+    const time = clock.elapsedTime;
 
-    const width = state.size.width / 70;
-    const height = state.size.height / 70;
-
-    // Keep the robot on the left side.
-    const centerX = -width * 0.24;
+    const centerX = -viewport.width * 0.24;
     const centerY = -0.1;
 
-    // Smaller walking area to avoid the portrait.
-    const radiusX = width * 0.17;
-    const radiusY = height * 0.22;
+    const radiusX = viewport.width * 0.17;
+    const radiusY = viewport.height * 0.22;
 
-    const x =
-      centerX + Math.sin(time * 0.45) * radiusX;
+    group.current.position.x =
+      centerX + Math.cos(time * 0.65) * radiusX;
 
-    const y =
-      centerY + Math.cos(time * 0.7) * radiusY;
+    group.current.position.y =
+      centerY + Math.sin(time * 0.9) * radiusY;
 
-    group.current.position.set(x, y, 0);
+    group.current.position.z = 0;
 
-    // Turn as the robot changes direction.
-    const direction = Math.cos(time * 0.45);
-
+    // Slight turning while walking
     group.current.rotation.y =
-      direction >= 0 ? Math.PI / 2 : -Math.PI / 2;
+      Math.cos(time * 0.65) > 0 ? 0 : Math.PI;
   });
 
   return (
-    <group ref={group} scale={modelScale}>
-      <primitive object={scene} />
+    <group ref={group}>
+      <primitive
+        object={model}
+        scale={modelSettings.scale}
+        position={[
+          -modelSettings.center.x * modelSettings.scale,
+          -modelSettings.center.y * modelSettings.scale,
+          -modelSettings.center.z * modelSettings.scale,
+        ]}
+      />
     </group>
   );
 }
 
-export default function IntroRobot() {
+
+function IntroRobot() {
   return (
-    <div className="intro-robot-layer">
+    <div className="intro-robot">
       <Canvas
         orthographic
         camera={{
           position: [0, 0, 10],
           zoom: 70,
           near: 0.1,
-          far: 100
+          far: 100,
         }}
-        gl={{
-          alpha: true,
-          antialias: true
+        style={{
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
         }}
       >
-        <ambientLight intensity={1.8} />
+        <ambientLight intensity={1.5} />
 
         <directionalLight
-          position={[3, 5, 5]}
+          position={[5, 5, 5]}
           intensity={2}
         />
 
-        <WalkingIntroRobot />
+        <Suspense fallback={null}>
+          <RobotModel />
+        </Suspense>
       </Canvas>
     </div>
   );
 }
 
-useGLTF(`${import.meta.env.BASE_URL}models/robot-animated.glb`)
+
+// Preload the robot model using the correct base path
+useGLTF.preload(ROBOT_MODEL);
+
+export default IntroRobot;

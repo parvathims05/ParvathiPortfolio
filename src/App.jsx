@@ -88,10 +88,10 @@ export default function App() {
           </div>
 
           <img
-           src={`${import.meta.env.BASE_URL}images/parvathi.webp`}
-            alt="Parvathi"
-            className="portrait"
-          />
+  src={`${import.meta.env.BASE_URL}images/parvathi.webp`}
+  alt="Parvathi"
+  className="portrait"
+/>
 
           <div className="floating-note">
 
