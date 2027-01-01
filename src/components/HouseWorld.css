@@ -1,0 +1,1047 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.house-world {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #17100b;
+  color: #f8e6d0;
+  font-family: "DM Sans", sans-serif;
+}
+
+.hub-canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 1;
+}
+
+.hub-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* =========================================
+   EXPLORE / BACK TO LIVING AREA
+========================================= */
+
+.hub-explore {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  min-width: 220px;
+  min-height: 66px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 27px;
+  border: 1px solid #d3a16e;
+  border-radius: 45px;
+  background: rgba(66, 37, 22, 0.96);
+  color: #ffe6c8;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 35px rgba(215, 143, 79, 0.2);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hub-explore:hover {
+  transform: translateY(-4px);
+  background: #89502d;
+  box-shadow: 0 0 45px rgba(215, 143, 79, 0.38);
+}
+
+.hub-explore-arrow {
+  font-size: 23px;
+}
+
+/* =========================================
+   BACK TO INTRO
+========================================= */
+
+.world-exit {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(230, 178, 123, 0.65);
+  border-radius: 50%;
+  background: rgba(51, 30, 19, 0.92);
+  color: #f9d5ad;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* =========================================
+   CORRIDOR LABELS
+========================================= */
+
+.corridor-label-wrap {
+  overflow: visible !important;
+  pointer-events: none;
+}
+
+.corridor-door-label {
+  position: relative;
+  z-index: 1;
+  width: 78px;
+  min-height: 52px;
+  padding: 6px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(225, 170, 113, 0.9);
+  border-radius: 7px;
+  background: rgba(29, 17, 11, 0.98);
+  color: #ffe3c0;
+  font-family: "DM Sans", sans-serif;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.corridor-door-label:hover {
+  background: #50301e;
+  border-color: #ffd49f;
+  box-shadow: 0 0 15px rgba(255, 190, 120, 0.3);
+}
+
+.corridor-door-label span {
+  color: var(--room-color);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.corridor-door-label strong {
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  overflow-wrap: anywhere;
+}
+
+.corridor-door-label em {
+  color: var(--room-color);
+  font-size: 7px;
+  font-style: normal;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   CENTRE SCREEN ROOM SELECTION
+========================================= */
+
+.corridor-selection-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 4, 3, 0.48);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  pointer-events: auto;
+  animation: selectionFadeIn 0.2s ease both;
+}
+
+.corridor-selection-card {
+  position: relative;
+  width: min(440px, 88vw);
+  min-height: 310px;
+  padding: 38px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  border: 1px solid rgba(225, 170, 113, 0.75);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(139, 80, 45, 0.3),
+      transparent 65%
+    ),
+    rgba(25, 16, 11, 0.98);
+  box-shadow:
+    0 25px 90px rgba(0, 0, 0, 0.75),
+    0 0 35px rgba(215, 143, 79, 0.12);
+  text-align: center;
+  animation: selectionPopIn 0.3s ease both;
+}
+
+.selection-number {
+  color: #d9a574;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.selection-door-symbol {
+  width: 76px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--room-color);
+  border-radius: 38px 38px 5px 5px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(132, 77, 43, 0.85),
+      rgba(35, 21, 14, 0.98)
+    );
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--room-color) 35%, transparent),
+    inset 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.selection-door-symbol span {
+  color: var(--room-color);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+}
+
+.corridor-selection-card h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.corridor-selection-card p {
+  margin: 0;
+  color: #c7b9aa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.selection-enter-button {
+  min-width: 190px;
+  margin-top: 7px;
+  padding: 15px 25px;
+  border: 1px solid #e5b17c;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #89502e, #4a2b1b);
+  color: #fff1df;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(204, 126, 62, 0.15);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.selection-enter-button:hover {
+  transform: translateY(-2px);
+  background: #ad754b;
+  box-shadow: 0 0 28px rgba(204, 126, 62, 0.35);
+}
+
+.selection-enter-button span {
+  margin-left: 9px;
+  font-size: 16px;
+}
+
+.selection-back-button {
+  margin-top: 3px;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  color: #c7b9aa;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.selection-back-button:hover {
+  color: #ffe1bd;
+}
+
+@keyframes selectionFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes selectionPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* =========================================
+   PORTFOLIO ROOM
+========================================= */
+
+.portfolio-section-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 80% 15%,
+      rgba(165, 91, 42, 0.25),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 10% 90%,
+      rgba(108, 59, 32, 0.2),
+      transparent 40%
+    ),
+    #100d0b;
+  color: #fff0df;
+  font-family: "DM Sans", sans-serif;
+}
+
+.section-grid-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      rgba(224, 161, 95, 0.25) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(224, 161, 95, 0.25) 1px,
+      transparent 1px
+    );
+  background-size: 65px 65px;
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+/* =========================================
+   SCROLLING CONTENT
+========================================= */
+
+.section-scroll-area {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 110px 8vw 90px;
+  scrollbar-width: thin;
+  scrollbar-color: #a66d40 #1b130e;
+}
+
+.section-content {
+  position: relative;
+  z-index: 2;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  animation: sectionReveal 0.7s ease both;
+}
+
+.section-eyebrow {
+  margin: 0 0 22px;
+  color: #e5a767;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.section-content h1 {
+  margin: 0 0 12px;
+  color: #f6c58e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(52px, 8vw, 100px);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.section-content h2 {
+  color: #fff0df;
+  font-size: clamp(20px, 3vw, 29px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.section-intro {
+  max-width: 760px;
+  margin: 22px 0 40px;
+  color: #cdbbab;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.section-back {
+  position: fixed;
+  top: 24px;
+  left: 25px;
+  z-index: 40;
+  padding: 13px 18px;
+  border: 1px solid rgba(235, 178, 110, 0.55);
+  border-radius: 30px;
+  background: rgba(55, 32, 20, 0.96);
+  color: #ffe1bd;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.section-back:hover {
+  background: #89502d;
+}
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.portfolio-detail-grid,
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.portfolio-detail-card,
+.skill-card {
+  position: relative;
+  min-height: 165px;
+  padding: 27px;
+  border: 1px solid rgba(194, 138, 83, 0.35);
+  border-radius: 13px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(91, 55, 34, 0.55),
+      rgba(31, 22, 16, 0.88)
+    );
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  animation: cardReveal 0.6s ease both;
+  animation-delay: calc(var(--card-index, 0) * 100ms);
+}
+
+.detail-card-number,
+.skill-card > span {
+  color: #d99c61;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.portfolio-detail-card h3,
+.skill-card h3 {
+  margin: 17px 0 10px;
+  color: #f3c18b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.portfolio-detail-card p,
+.skill-card p {
+  margin: 0;
+  color: #cdbbab;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   EDUCATION TIMELINE
+========================================= */
+
+.education-timeline {
+  position: relative;
+  margin: 45px 0;
+  padding-left: 30px;
+  border-left: 1px solid rgba(217, 156, 97, 0.5);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 35px 15px;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 5px;
+  left: -37px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #e9ad6c;
+  border-radius: 50%;
+  background: #26170e;
+  box-shadow: 0 0 15px rgba(233, 173, 108, 0.5);
+}
+
+.timeline-date {
+  color: #e5a767;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.timeline-item h3 {
+  margin: 9px 0;
+  color: #f8d3a9;
+  font-size: 20px;
+}
+
+.timeline-item p {
+  color: #cdbbab;
+  line-height: 1.7;
+}
+
+.timeline-item strong {
+  color: #e5a767;
+  font-size: 13px;
+}
+
+/* =========================================
+   RESUME AND CONTACT BUTTON
+========================================= */
+
+.resume-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 35px 0 20px;
+  padding: 17px 25px;
+  border: 1px solid #e0a266;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #89502e, #4a2b1b);
+  color: #fff0df;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  box-shadow: 0 0 28px rgba(204, 126, 62, 0.2);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.resume-open-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(204, 126, 62, 0.4);
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.tech-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tech-particles span {
+  position: absolute;
+  left: calc(var(--particle-index) * 4%);
+  top: calc(var(--particle-index) * 3.7%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #efa65c;
+  opacity: 0.5;
+  box-shadow: 0 0 15px #e89b52;
+  animation: particleFloat 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--particle-index) * -0.4s);
+}
+
+@keyframes particleFloat {
+  from {
+    transform: translate(0, 20px);
+    opacity: 0.15;
+  }
+
+  to {
+    transform: translate(35px, -65px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   LITTLE ROBOT
+========================================= */
+
+.section-robot {
+  position: fixed;
+  top: -35px;
+  right: 8%;
+  z-index: 35;
+  width: 65px;
+  height: 58px;
+  border: 3px solid #b97840;
+  border-radius: 24px 24px 15px 15px;
+  background: linear-gradient(145deg, #e9a45f, #75401f);
+  box-shadow: 0 0 30px rgba(255, 164, 79, 0.35);
+  animation: robotPeek 5s ease-in-out infinite;
+}
+
+.section-robot::before {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  width: 20px;
+  height: 12px;
+  border-radius: 10px 10px 0 0;
+  background: #d99553;
+  content: "";
+}
+
+.robot-eye {
+  position: absolute;
+  top: 23px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff4d7;
+  box-shadow: 0 0 9px #fff4d7;
+}
+
+.robot-eye:first-child {
+  left: 15px;
+}
+
+.robot-eye:last-child {
+  right: 15px;
+}
+
+@keyframes robotPeek {
+  0%, 15%, 100% {
+    transform: translateY(-25px);
+  }
+
+  30%, 55% {
+    transform: translateY(45px);
+  }
+
+  65% {
+    transform: translateY(25px);
+  }
+}
+
+/* =========================================
+   ROOM-SPECIFIC ACCENTS
+========================================= */
+
+.room-skills .skill-card {
+  border-color: rgba(233, 173, 108, 0.45);
+}
+
+.room-projects .portfolio-detail-card:first-child {
+  border-color: rgba(238, 169, 93, 0.8);
+}
+
+.room-research .portfolio-detail-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(72, 62, 45, 0.6),
+      rgba(31, 22, 16, 0.88)
+    );
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .hub-explore {
+    right: 18px;
+    bottom: 20px;
+    min-width: 190px;
+    min-height: 55px;
+    font-size: 11px;
+  }
+
+  .section-scroll-area {
+    padding: 100px 22px 55px;
+  }
+
+  .portfolio-detail-grid,
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-content h1 {
+    font-size: 52px;
+  }
+
+  .section-intro {
+    font-size: 15px;
+  }
+
+  .section-back {
+    top: 15px;
+    left: 15px;
+    padding: 11px 13px;
+    font-size: 9px;
+  }
+
+  .section-robot {
+    right: 7%;
+    transform: scale(0.8);
+  }
+
+  .corridor-selection-card {
+    width: min(390px, 90vw);
+    min-height: 285px;
+    padding: 30px 20px 24px;
+    gap: 14px;
+  }
+
+  .selection-door-symbol {
+    width: 65px;
+    height: 78px;
+  }
+
+  .corridor-selection-card h2 {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-particles span,
+  .section-robot,
+  .section-content,
+  .portfolio-detail-card,
+  .corridor-selection-overlay,
+  .corridor-selection-card {
+    animation: none;
+  }
+}
+
+/* ========================================
+   FLOATING ABOUT ME ROBOT BUTTON
+======================================== */
+
+.living-about-widget {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.living-about-robot-button {
+  position: absolute;
+  left: 4%;
+  bottom: 5%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 17px 10px 10px;
+  border: 1px solid rgba(145, 182, 154, 0.65);
+  border-radius: 50px;
+  background: rgba(12, 18, 14, 0.94);
+  color: #dcebdd;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(145, 182, 154, 0.15);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.living-about-robot-button:hover {
+  transform: translateY(-4px);
+  background: rgba(35, 55, 40, 0.98);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.4),
+    0 0 28px rgba(145, 182, 154, 0.3);
+}
+
+.living-about-robot {
+  position: relative;
+  width: 40px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.living-about-robot-antenna {
+  position: absolute;
+  width: 3px;
+  height: 9px;
+  top: 0;
+  left: 19px;
+  background: #91b69a;
+  border-radius: 4px;
+}
+
+.living-about-robot-antenna::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: -2px;
+  top: -5px;
+  border-radius: 50%;
+  background: #b8d1bd;
+  box-shadow: 0 0 9px #91b69a;
+}
+
+.living-about-robot-face {
+  position: relative;
+  width: 34px;
+  height: 27px;
+  margin-top: 9px;
+  border: 2px solid #91b69a;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #d69a5c, #754522);
+  box-shadow: 0 0 13px rgba(145, 182, 154, 0.25);
+}
+
+.living-about-robot-face i {
+  position: absolute;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f6ffe9;
+  box-shadow: 0 0 6px #f6ffe9;
+}
+
+.living-about-robot-face i:first-child {
+  left: 7px;
+}
+
+.living-about-robot-face i:last-child {
+  right: 7px;
+}
+
+.living-about-button-text {
+  white-space: nowrap;
+}
+
+/* ========================================
+   ABOUT ME POPUP PANEL
+======================================== */
+
+.living-about-panel {
+  position: absolute;
+  left: 4%;
+  bottom: calc(5% + 68px);
+  width: min(410px, calc(100vw - 40px));
+  max-height: min(70vh, 620px);
+  overflow-y: auto;
+  padding: 28px;
+  color: #edf2eb;
+  background: rgba(12, 18, 14, 0.94);
+  border: 1px solid rgba(145, 182, 154, 0.45);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  animation: livingAboutAppear 0.3s ease both;
+}
+
+.living-about-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(145, 182, 154, 0.35);
+  border-radius: 50%;
+  background: rgba(145, 182, 154, 0.1);
+  color: #dcebdd;
+  font-size: 20px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.living-about-close:hover {
+  background: rgba(145, 182, 154, 0.25);
+  transform: rotate(90deg);
+}
+
+.living-about-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: #91b69a;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.living-about-panel h2 {
+  margin: 0 0 14px;
+  color: #edf2eb;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(29px, 3.5vw, 42px);
+  line-height: 1.15;
+}
+
+.living-about-panel h2 span {
+  color: #91b69a;
+}
+
+.living-about-panel h3 {
+  margin: 0 0 16px;
+  color: #d1dfd2;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.living-about-panel p {
+  margin: 11px 0;
+  color: #b5c1b6;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.living-about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.living-about-interests span {
+  padding: 7px 10px;
+  border: 1px solid rgba(145, 182, 154, 0.35);
+  border-radius: 30px;
+  color: #b8d1bd;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.living-about-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(145, 182, 154, 0.2);
+  color: #91b69a;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@keyframes livingAboutAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========================================
+   ABOUT ME RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+  .living-about-robot-button {
+    left: 16px;
+    bottom: 20px;
+  }
+
+  .living-about-panel {
+    left: 16px;
+    bottom: 85px;
+    width: min(410px, calc(100vw - 32px));
+    padding: 22px;
+    max-height: 65vh;
+  }
+
+  .living-about-panel h2 {
+    font-size: 34px;
+  }
+
+  .living-about-panel p {
+    font-size: 12px;
+  }
+}
