@@ -7,9 +7,8 @@ import { Box3, LoopRepeat, Vector3 } from "three";
 function WalkingIntroRobot() {
   const group = useRef();
 
-  const { scene, animations } = useGLTF(
-    "/models/robot-animated.glb"
-  );
+  const { scene, animations } =useGLTF(`${import.meta.env.BASE_URL}models/robot-animated.glb`)
+  ;
 
   const { actions } = useAnimations(animations, group);
 
@@ -106,4 +105,4 @@ export default function IntroRobot() {
   );
 }
 
-useGLTF.preload("/models/robot-animated.glb");
+useGLTF(`${import.meta.env.BASE_URL}models/robot-animated.glb`)

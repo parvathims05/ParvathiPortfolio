@@ -88,7 +88,7 @@ export default function App() {
           </div>
 
           <img
-            src="/images/parvathi.webp"
+           src={`${import.meta.env.BASE_URL}images/parvathi.webp`}
             alt="Parvathi"
             className="portrait"
           />
